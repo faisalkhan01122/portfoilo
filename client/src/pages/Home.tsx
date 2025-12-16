@@ -3,38 +3,48 @@ import Hero from "@/components/Hero";
 import ProjectCard from "@/components/ProjectCard";
 import TechStack from "@/components/TechStack";
 import Contact from "@/components/Contact";
+import About from "@/components/About";
 import project1 from "@assets/generated_images/sleek_dark_mode_dashboard_mockup.png";
 import project2 from "@assets/generated_images/mobile_app_interface_mockup.png";
+import medicalUi from "@assets/generated_images/medical_dashboard_ui.png";
+import foodUi from "@assets/generated_images/food_delivery_app_ui.png";
 import { motion } from "framer-motion";
 
 export default function Home() {
   const projects = [
     {
-      title: "Fintech Dashboard",
-      description: "A comprehensive financial analytics platform with real-time data visualization and AI-driven insights.",
-      tags: ["React", "D3.js", "Node.js"],
-      image: project1,
+      title: "E-Health Platform",
+      description: "A medical platform showcasing disease information, treatment guidelines, and expert team profiles.",
+      tags: ["React.js", "Tailwind CSS"],
+      image: medicalUi,
       size: "large" as const
     },
     {
-      title: "HealthConnect",
-      description: "Mobile-first health tracking application focused on holistic well-being.",
-      tags: ["React Native", "Firebase"],
-      image: project2,
+      title: "E-Market App",
+      description: "Food delivery application with admin and restaurant panels for comprehensive order management.",
+      tags: ["React.js", "Tailwind CSS"],
+      image: foodUi,
       size: "tall" as const
     },
     {
-      title: "E-Commerce API",
-      description: "Scalable backend infrastructure for high-volume retail platforms.",
-      tags: ["Go", "PostgreSQL", "Redis"],
+      title: "World Staff System",
+      description: "Recruitment website connecting students with Japan study consultants.",
+      tags: ["React.js", "Bootstrap"],
       image: project1,
       size: "wide" as const
     },
     {
-      title: "Portfolio V1",
-      description: "Previous iteration of personal portfolio using WebGL.",
-      tags: ["Three.js", "WebGL"],
+      title: "LightHouse Digital",
+      description: "Company website featuring project showcases and team portfolios.",
+      tags: ["React.js", "Tailwind CSS"],
       image: project2,
+      size: "small" as const
+    },
+    {
+      title: "E-Commerce Baazaar",
+      description: "Scalable e-commerce platform with seller panels for product management.",
+      tags: ["React.js", "Redux"],
+      image: project1,
       size: "small" as const
     }
   ];
@@ -45,6 +55,7 @@ export default function Home() {
       
       <main>
         <Hero />
+        <About />
         
         <section id="projects" className="py-32 container mx-auto px-6">
           <motion.div 
@@ -83,17 +94,17 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="text-center md:text-left">
-              <h3 className="font-display font-bold text-2xl mb-2">Dev.Portfolio</h3>
-              <p className="text-muted-foreground text-sm">Built with React, Tailwind & Framer Motion.</p>
+              <h3 className="font-display font-bold text-2xl mb-2">MFK.</h3>
+              <p className="text-muted-foreground text-sm">Frontend Developer based in Dubai.</p>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
-              <a href="#" className="hover:text-primary transition-colors">GitHub</a>
-              <a href="#" className="hover:text-primary transition-colors">Twitter</a>
+              <a href="https://github.com/faisalkhan01122" className="hover:text-primary transition-colors">GitHub</a>
+              <a href="mailto:faisalkh01122@gmail.com" className="hover:text-primary transition-colors">Email</a>
               <a href="#" className="hover:text-primary transition-colors">LinkedIn</a>
             </div>
           </div>
           <div className="mt-12 text-center text-xs text-white/20 font-mono">
-            © 2025 ALL RIGHTS RESERVED.
+            © 2025 Muhammad Faisal Khan. ALL RIGHTS RESERVED.
           </div>
         </div>
       </footer>

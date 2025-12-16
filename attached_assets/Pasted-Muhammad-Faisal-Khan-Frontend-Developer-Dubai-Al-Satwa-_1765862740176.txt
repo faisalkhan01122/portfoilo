@@ -1,0 +1,32 @@
+Muhammad Faisal Khan
+Frontend Developer
+📍 Dubai, Al Satwa | 📧 faisalkh01122@gmail.com | 📞 0566281166| 🔗 github.com/faisalkhan01122________________________________________
+Professional Summary
+Frontend Developer with a BSCS degree and 1+ year of experience building responsive web applications using React.js, JavaScript, and Tailwind CSS. Passionate about creating user-friendly interfaces, optimizing performance, and collaborating with cross-functional team________________________________________
+Work Experience
+Frontend Developer
+Light-House-Digital | Islamabad, Pakistan | 02/2024 – Present
+•	Developed E-Health, a medical platform with React.js, showcasing disease information, treatment guidelines, and expert team profiles.
+•	Built World Staff System, a recruitment website connecting students with Japan study consultants using React.js.
+•	Created LighthouseDigital’s company website with React.js and Tailwind CSS, featuring project showcases and team portfolios.
+•	Developed E-Commerce-Baazaar with admin/seller panels for product and order management.
+•	Frontend Developer
+Morosoft Technology | Islamabad, Pakistan | 12/2023 – 02/2024
+•	Designed E-Market (Food Panda-like app) using React.js and Tailwind CSS, with admin/restaurant panels for order managemenEducation
+BSCS in Computer Science
+Kohat University of Science & Technology | Kohat, Pakistan | 06/2019 – 06/2023
+•	Final Year Project: KUST Study Zone (Web Application)________________________________________Technical Skills
+•	Frontend: React.js, Next.js, JavaScript, HTML5, CSS3
+•	UI Frameworks: Tailwind CSS, Chakra UI, Bootstrap, Material UI
+•	Tools: Git, GitHub, Figma, REST APIs________________________________________Projects
+•	Training Provider Website | Bootstrap
+•	Developed responsive frontend, collaborating with designers and backend developers.
+•	GYM Website | React.js
+•	Built user-friendly interfaces with interactive features and performance optimization.
+Employee Management System | React.js
+•	Implemented tools for tracking employee records, attendance, and performance.________________________________________Languages
+•	English (Elementary Proficiency)
+•	Urdu (Full Professional Proficiency)
+________________________________________Interests
+Learning New Technologies, Cricket, Football, Reading
+

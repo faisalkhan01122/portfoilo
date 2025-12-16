@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { Send, MapPin, Phone } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -59,18 +59,37 @@ export default function Contact() {
               Let's build something <span className="text-primary">extraordinary.</span>
             </h2>
             <p className="text-muted-foreground text-xl max-w-md mb-12 leading-relaxed">
-              Have a project in mind? Looking for a partner who cares about the details? 
-              I'm currently available for new opportunities.
+              I'm passionate about collaborating with cross-functional teams to build high-quality digital solutions.
             </p>
             
             <div className="space-y-6">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 w-fit">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 w-fit hover:bg-white/10 transition-colors">
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
                   <Send className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Email me at</p>
-                  <a href="mailto:hello@example.com" className="text-lg font-medium hover:text-primary transition-colors">hello@example.com</a>
+                  <p className="text-sm text-muted-foreground">Email</p>
+                  <a href="mailto:faisalkh01122@gmail.com" className="text-lg font-medium hover:text-primary transition-colors">faisalkh01122@gmail.com</a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 w-fit hover:bg-white/10 transition-colors">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Phone</p>
+                  <a href="tel:0566281166" className="text-lg font-medium hover:text-primary transition-colors">056 628 1166</a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 w-fit hover:bg-white/10 transition-colors">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Location</p>
+                  <span className="text-lg font-medium">Dubai, Al Satwa</span>
                 </div>
               </div>
             </div>
@@ -92,7 +111,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-primary/50" {...field} />
+                        <Input placeholder="Muhammad Faisal" className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-primary/50" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -105,7 +124,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="john@example.com" className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-primary/50" {...field} />
+                        <Input placeholder="faisalkh01122@gmail.com" className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-primary/50" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

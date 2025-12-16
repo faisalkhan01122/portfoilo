@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Twitter, Linkedin, Sparkles } from "lucide-react";
+import { ArrowDown, Github, Twitter, Linkedin, Sparkles, Mail, FileText } from "lucide-react";
 import heroBg from "@assets/generated_images/dark_abstract_gradient_background_with_grain.png";
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
           </span>
-          <span className="text-sm font-mono text-muted-foreground">Available for new projects</span>
+          <span className="text-sm font-mono text-muted-foreground">Based in Dubai, Al Satwa</span>
         </motion.div>
 
         {/* Main Title */}
@@ -32,11 +32,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-display font-bold text-6xl md:text-8xl lg:text-9xl tracking-tighter mb-8 leading-[0.9]"
+          className="font-display font-bold text-5xl md:text-7xl lg:text-8xl tracking-tighter mb-8 leading-[1.1]"
         >
-          <span className="block text-foreground">Building</span>
+          <span className="block text-foreground text-4xl md:text-5xl lg:text-6xl mb-4 font-normal">Hello, I'm</span>
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-cyan-300 animate-gradient-x">
-            Digital Dreams
+            Muhammad Faisal Khan
+          </span>
+          <span className="block text-foreground text-3xl md:text-5xl lg:text-6xl mt-4 font-light text-muted-foreground">
+            Frontend Developer
           </span>
         </motion.h1>
 
@@ -47,8 +50,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12"
         >
-          I'm a Design Engineer based in San Francisco. I craft accessible, 
-          pixel-perfect user interfaces that blend aesthetics with functionality.
+          Passionate about creating user-friendly interfaces, optimizing performance, and building responsive web applications with React.js & Tailwind CSS.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -63,15 +65,19 @@ export default function Hero() {
             className="px-8 py-4 rounded-full bg-primary text-white font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)] flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4" />
-            View Selected Work
+            View My Work
           </button>
           
           <div className="flex gap-2">
-            {[Github, Twitter, Linkedin].map((Icon, i) => (
-              <a key={i} href="#" className="p-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
-                <Icon className="w-5 h-5 text-muted-foreground hover:text-foreground" />
-              </a>
-            ))}
+            <a href="https://github.com/faisalkhan01122" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
+              <Github className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+            </a>
+            <a href="mailto:faisalkh01122@gmail.com" className="p-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
+              <Mail className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+            </a>
+            <a href="#" className="p-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all hover:scale-110">
+              <FileText className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+            </a>
           </div>
         </motion.div>
 

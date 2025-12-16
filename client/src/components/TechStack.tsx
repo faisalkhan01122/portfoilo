@@ -1,18 +1,21 @@
 import { motion } from "framer-motion";
-import { Database, Layout, Smartphone, Globe, Cpu, Code, Cloud, Terminal, Palette, Box } from "lucide-react";
+import { Database, Layout, Smartphone, Globe, Cpu, Code, Cloud, Terminal, Palette, Box, Layers, GitBranch, Figma, Github } from "lucide-react";
 
 export default function TechStack() {
   const tools = [
-    { icon: Layout, name: "React" },
+    { icon: Layout, name: "React.js" },
     { icon: Globe, name: "Next.js" },
-    { icon: Palette, name: "Tailwind" },
-    { icon: Box, name: "Framer" },
-    { icon: Code, name: "TypeScript" },
-    { icon: Database, name: "PostgreSQL" },
-    { icon: Terminal, name: "Node.js" },
-    { icon: Cloud, name: "AWS" },
-    { icon: Smartphone, name: "React Native" },
-    { icon: Cpu, name: "Docker" },
+    { icon: Code, name: "JavaScript" },
+    { icon: Terminal, name: "HTML5" },
+    { icon: Palette, name: "CSS3" },
+    { icon: Box, name: "Tailwind CSS" },
+    { icon: Layers, name: "Chakra UI" },
+    { icon: Layers, name: "Bootstrap" },
+    { icon: Layers, name: "Material UI" },
+    { icon: GitBranch, name: "Git" },
+    { icon: Github, name: "GitHub" },
+    { icon: Figma, name: "Figma" },
+    { icon: Cloud, name: "REST APIs" },
   ];
 
   return (
@@ -24,7 +27,7 @@ export default function TechStack() {
           viewport={{ once: true }}
           className="font-display font-bold text-4xl md:text-5xl mb-4"
         >
-          Tech Stack
+          Technical Skills
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -33,7 +36,7 @@ export default function TechStack() {
           transition={{ delay: 0.1 }}
           className="text-muted-foreground max-w-lg mx-auto"
         >
-          My preferred weapons of choice for building robust applications.
+          A comprehensive toolkit for building modern, scalable web applications.
         </motion.p>
       </div>
 
