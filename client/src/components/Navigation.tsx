@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [location, setLocation] = useLocation();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -20,80 +20,102 @@ export default function Navigation() {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const y = element.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: y, behavior: 'smooth' });
       setIsOpen(false);
     }
   };
 
   const navLinks = [
-    { name: "Work", id: "work" },
+    { name: "Projects", id: "projects" },
+    { name: "Stack", id: "stack" },
     { name: "About", id: "about" },
-    { name: "Contact", id: "contact" },
   ];
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-md py-4 border-b" : "bg-transparent py-6"
-      }`}
-    >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <div 
-          className="font-display font-bold text-2xl tracking-tighter cursor-pointer"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        >
-          PORTFOLIO<span className="text-primary">.</span>
-        </div>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex gap-8 items-center">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.id)}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-widest"
+    <>
+      <nav
+        className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 px-4 md:px-0`}
+      >
+        <div className={`mx-auto max-w-5xl rounded-2xl transition-all duration-300 ${
+          scrolled 
+            ? "glass shadow-2xl bg-black/40 backdrop-blur-xl border-white/10 py-3 px-6" 
+            : "bg-transparent py-6 px-6"
+        }`}>
+          <div className="flex justify-between items-center">
+            <div 
+              className="flex items-center gap-2 cursor-pointer group"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              {link.name}
+              <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                <Code2 className="w-5 h-5 text-primary" />
+              </div>
+              <span className="font-display font-bold text-xl tracking-tight">
+                Dev<span className="text-primary">.</span>Portfolio
+              </span>
+            </div>
+
+            {/* Desktop Nav */}
+            <div className="hidden md:flex gap-1 items-center bg-secondary/50 p-1 rounded-full border border-white/5 backdrop-blur-md">
+              {navLinks.map((link) => (
+                <button
+                  key={link.name}
+                  onClick={() => scrollToSection(link.id)}
+                  className="px-5 py-2 text-sm font-medium rounded-full hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all"
+                >
+                  {link.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden md:block">
+              <Button 
+                onClick={() => scrollToSection('contact')}
+                className="rounded-full font-medium bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] transition-all duration-300"
+              >
+                Let's Talk
+              </Button>
+            </div>
+
+            {/* Mobile Toggle */}
+            <button 
+              className="md:hidden p-2 text-foreground" 
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X /> : <Menu />}
             </button>
-          ))}
-          <Button 
-            onClick={() => scrollToSection('contact')}
-            className="rounded-none font-bold bg-foreground text-background hover:bg-primary hover:text-white transition-colors cursor-pointer"
-          >
-            GET IN TOUCH
-          </Button>
+          </div>
         </div>
+      </nav>
 
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden p-2" 
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      {/* Mobile Nav */}
+      {/* Mobile Nav Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-background border-b p-6 md:hidden flex flex-col gap-4 shadow-xl"
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-3xl pt-24 px-6 md:hidden flex flex-col gap-6"
           >
             {navLinks.map((link) => (
               <button
                 key={link.name}
                 onClick={() => scrollToSection(link.id)}
-                className="text-lg font-display font-bold text-left hover:text-primary transition-colors"
+                className="text-3xl font-display font-bold text-left text-muted-foreground hover:text-primary transition-colors"
               >
                 {link.name}
               </button>
             ))}
+            <Button 
+              onClick={() => scrollToSection('contact')}
+              size="lg"
+              className="w-full mt-8 bg-primary hover:bg-primary/90"
+            >
+              Let's Talk
+            </Button>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }
