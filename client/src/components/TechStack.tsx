@@ -1,50 +1,57 @@
 import { motion } from "framer-motion";
-import { Database, Layout, Smartphone, Globe, Cpu, Code } from "lucide-react";
+import { Database, Layout, Smartphone, Globe, Cpu, Code, Cloud, Terminal, Palette, Box } from "lucide-react";
 
 export default function TechStack() {
-  const stacks = [
-    { icon: Layout, label: "Frontend", items: ["React", "Next.js", "Tailwind", "Framer Motion"] },
-    { icon: Database, label: "Backend", items: ["Node.js", "PostgreSQL", "GraphQL", "Redis"] },
-    { icon: Smartphone, label: "Mobile", items: ["React Native", "Expo", "iOS", "Android"] },
-    { icon: Cpu, label: "Tools", items: ["Git", "Docker", "AWS", "Figma"] },
+  const tools = [
+    { icon: Layout, name: "React" },
+    { icon: Globe, name: "Next.js" },
+    { icon: Palette, name: "Tailwind" },
+    { icon: Box, name: "Framer" },
+    { icon: Code, name: "TypeScript" },
+    { icon: Database, name: "PostgreSQL" },
+    { icon: Terminal, name: "Node.js" },
+    { icon: Cloud, name: "AWS" },
+    { icon: Smartphone, name: "React Native" },
+    { icon: Cpu, name: "Docker" },
   ];
 
   return (
-    <section id="stack" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        <motion.div 
+    <section id="stack" className="py-32 relative overflow-hidden bg-background">
+      <div className="container mx-auto px-6 text-center mb-16">
+        <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="font-display font-bold text-4xl md:text-5xl mb-4"
         >
-          <h2 className="font-display font-bold text-4xl md:text-5xl mb-4">Tech Stack</h2>
-          <p className="text-muted-foreground">The tools I use to build digital products.</p>
-        </motion.div>
+          Tech Stack
+        </motion.h2>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="text-muted-foreground max-w-lg mx-auto"
+        >
+          My preferred weapons of choice for building robust applications.
+        </motion.p>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stacks.map((stack, index) => (
-            <motion.div
+      <div className="relative w-full overflow-hidden py-10">
+        {/* Gradient Masks */}
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+        
+        {/* Marquee Container */}
+        <div className="flex gap-8 animate-infinite-scroll w-max hover:[animation-play-state:paused]">
+          {[...tools, ...tools, ...tools].map((tool, index) => (
+            <div 
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="glass-card p-6 rounded-2xl hover:bg-white/5 group"
+              className="group flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/50 hover:bg-white/10 transition-all cursor-default"
             >
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                <stack.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-display font-bold text-xl mb-4">{stack.label}</h3>
-              <ul className="space-y-2">
-                {stack.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-muted-foreground text-sm group-hover:text-foreground transition-colors">
-                    <span className="w-1 h-1 rounded-full bg-primary/50"></span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+              <tool.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="font-display font-medium text-lg text-muted-foreground group-hover:text-white transition-colors">{tool.name}</span>
+            </div>
           ))}
         </div>
       </div>

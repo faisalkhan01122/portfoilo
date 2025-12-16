@@ -17,18 +17,18 @@ export default function Home() {
       size: "large" as const
     },
     {
-      title: "HealthConnect App",
+      title: "HealthConnect",
       description: "Mobile-first health tracking application focused on holistic well-being.",
       tags: ["React Native", "Firebase"],
       image: project2,
-      size: "small" as const
+      size: "tall" as const
     },
     {
       title: "E-Commerce API",
       description: "Scalable backend infrastructure for high-volume retail platforms.",
       tags: ["Go", "PostgreSQL", "Redis"],
       image: project1,
-      size: "small" as const
+      size: "wide" as const
     },
     {
       title: "Portfolio V1",
@@ -40,29 +40,31 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-white">
       <Navigation />
       
       <main>
         <Hero />
         
-        <section id="projects" className="py-24 container mx-auto px-6">
+        <section id="projects" className="py-32 container mx-auto px-6">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
+            className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-white/5 pb-8"
           >
             <div>
               <h2 className="font-display font-bold text-4xl md:text-5xl mb-4">Selected Work</h2>
-              <p className="text-muted-foreground text-lg">A collection of projects that define my journey.</p>
+              <p className="text-muted-foreground text-lg max-w-xl">
+                A curated selection of projects that demonstrate my passion for building exceptional digital experiences.
+              </p>
             </div>
-            <button className="text-primary font-mono hover:text-primary/80 transition-colors">
+            <button className="hidden md:block text-primary font-mono hover:text-primary/80 transition-colors">
               view_all_projects() -&gt;
             </button>
           </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
             {projects.map((project, index) => (
               <ProjectCard 
                 key={index}
